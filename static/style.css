@@ -1,0 +1,283 @@
+:root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-hover: #273549;
+    --border: #334155;
+    --primary: #38bdf8;
+    --primary-hover: #0284c7;
+    --accent: #10b981;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 2rem 1rem;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--primary);
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.hero h1 {
+    font-size: 2.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero p {
+    color: var(--text-muted);
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.search-box {
+    background: var(--surface);
+    padding: 1.5rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 2rem;
+}
+
+#form-pesquisa {
+    display: flex;
+    gap: 0.75rem;
+}
+
+#input-pedido {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.9rem 1.2rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+}
+
+#input-pedido:focus {
+    border-color: var(--primary);
+}
+
+#btn-buscar {
+    background: var(--primary);
+    color: #0f172a;
+    border: none;
+    padding: 0.9rem 1.6rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#btn-buscar:hover:not(:disabled) {
+    background: var(--primary-hover);
+    color: #fff;
+}
+
+#btn-buscar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.sugestoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.chip {
+    background: var(--bg);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    transition: all 0.2s;
+}
+
+.chip:hover {
+    border-color: var(--primary);
+    color: var(--text);
+}
+
+.status-panel {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1rem 1.4rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+}
+
+.spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.status-info p {
+    font-weight: 600;
+}
+
+.status-info small {
+    color: var(--primary);
+}
+
+.veredito-card {
+    background: linear-gradient(145deg, #1e293b, #162235);
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 1.8rem;
+    margin-bottom: 2.5rem;
+}
+
+.veredito-card h2 {
+    color: var(--accent);
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+}
+
+.markdown-body h3 {
+    margin: 1rem 0 0.5rem;
+    color: var(--text);
+}
+
+.markdown-body ul {
+    margin-left: 1.4rem;
+    margin-bottom: 1rem;
+}
+
+.markdown-body a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.section-title {
+    margin-bottom: 1.2rem;
+    font-size: 1.3rem;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+}
+
+.product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+}
+
+.store-tag {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+}
+
+.product-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.8rem;
+    line-height: 1.4;
+}
+
+.price {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+}
+
+.specs-list {
+    list-style: none;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+}
+
+.specs-list li::before {
+    content: "• ";
+    color: var(--primary);
+}
+
+.btn-loja {
+    display: block;
+    text-align: center;
+    background: var(--bg);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    text-decoration: none;
+    padding: 0.65rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-loja:hover {
+    background: var(--primary);
+    color: #0f172a;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 640px) {
+    #form-pesquisa {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Shopper AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <main class="container">
+        <header class="hero">
+            <span class="badge">AI Web Scraping & Autonomous Search</span>
+            <h1>Personal Shopper AI</h1>
+            <p>Descreva o produto e o orçamento. O agente navega nas lojas, filtra acessórios e compara as melhores opções técnicas.</p>
+        </header>
+
+        <section class="search-box">
+            <form id="form-pesquisa">
+                <input
+                    type="text"
+                    id="input-pedido"
+                    placeholder="Ex: Smart TV 43 QLED até 1800 reais"
+                    required
+                    autocomplete="off"
+                >
+                <button type="submit" id="btn-buscar">Pesquisar Ofertas</button>
+            </form>
+
+            <div class="sugestoes">
+                <span>Sugestões:</span>
+                <button type="button" class="chip" data-query="Smart TV 43 QLED até 1800 reais">Smart TV 43" QLED até R$ 1.800</button>
+                <button type="button" class="chip" data-query="Monitor gamer 144hz IPS até 1200 reais">Monitor Gamer 144Hz até R$ 1.200</button>
+                <button type="button" class="chip" data-query="SSD NVMe 1TB até 500 reais">SSD NVMe 1TB até R$ 500</button>
+            </div>
+        </section>
+
+        <section id="painel-status" class="status-panel hidden">
+            <div class="spinner" id="loader"></div>
+            <div class="status-info">
+                <p id="texto-status">Iniciando agente...</p>
+                <small id="detalhes-criterios"></small>
+            </div>
+        </section>
+
+        <section id="secao-veredito" class="veredito-card hidden">
+            <h2>Veredito do Especialista</h2>
+            <div id="conteudo-veredito" class="markdown-body"></div>
+        </section>
+
+        <section id="secao-produtos" class="hidden">
+            <h2 class="section-title">Ofertas Analisadas e Aprovadas (<span id="contador-produtos">0</span>)</h2>
+            <div id="grid-produtos" class="products-grid"></div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
