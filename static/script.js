@@ -110,7 +110,7 @@ form.addEventListener("submit", async (e) => {
                 } else if (evento.tipo === "produto") {
                     adicionarCardProduto(evento.dados);
                 } else if (evento.tipo === "veredito") {
-                    conteudoVeredito.innerHTML = marked.parse(evento.texto);
+                    conteudoVeredito.innerHTML = DOMPurify.sanitize(marked.parse(evento.texto));
                     secaoVeredito.classList.remove("hidden");
                 } else if (evento.tipo === "erro") {
                     textoStatus.textContent = evento.mensagem;
