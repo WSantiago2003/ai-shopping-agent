@@ -1,17 +1,8 @@
----
-title: Personal Shopper AI
-emoji: 🛒
-colorFrom: blue
-colorTo: green
-sdk: docker
-app_port: 7860
----
-
 # 🛒 Personal Shopper AI — Agente Autônomo de Pesquisa e Comparação de Preços
 
 Agente de Inteligência Artificial desenvolvido em Python, com arquitetura Full-Stack, capaz de interpretar intenções de compra em linguagem natural, pesquisar produtos em diferentes lojas virtuais, extrair informações técnicas e comparar resultados para recomendar as melhores opções de custo-benefício.
 
-A aplicação automatiza o processo de pesquisa de produtos na internet, combinando **LLMs**, **Web Scraping**, **automação de navegador** e **extração estruturada de informações**, apresentando os resultados progressivamente por meio de uma interface web interativa.
+A aplicação automatiza o processo de pesquisa de produtos na internet, combinando **LLMs, Web Scraping, automação de navegador e extração estruturada de informações**, apresentando os resultados progressivamente por meio de uma interface web interativa.
 
 ---
 
@@ -19,7 +10,7 @@ A aplicação automatiza o processo de pesquisa de produtos na internet, combina
 
 Pesquisar e comparar produtos na internet pode ser um processo demorado. É necessário acessar diferentes lojas, analisar preços, verificar especificações técnicas, identificar acessórios misturados aos resultados e comparar condições de pagamento.
 
-O **Personal Shopper AI** busca simplificar esse processo, automatizando as principais etapas da pesquisa.
+O **Personal Shopper AI** simplifica esse processo, automatizando as principais etapas da pesquisa.
 
 A partir de uma solicitação em linguagem natural, o agente:
 
@@ -98,13 +89,13 @@ Compara os produtos encontrados considerando suas características e os critéri
 
 - **Integração com Google Gemini:** utilização de modelos de linguagem para interpretar solicitações em linguagem natural, extrair informações de páginas de produtos e auxiliar no processo de comparação.
 
-- **Automação Multiplataforma com Selenium:** gerenciamento de uma única sessão do navegador por meio de *Context Manager*, utilizando Brave no Windows e Chromium Headless em ambientes Linux e Docker.
+- **Automação com Selenium WebDriver:** gerenciamento de uma única sessão do navegador por meio de *Context Manager*, utilizando Brave ou Google Chrome para renderizar páginas dinâmicas de e-commerce.
 
 - **Limpeza e Redução de Conteúdo HTML:** utilização de BeautifulSoup4 e html2text para remover elementos desnecessários, reduzir o volume de conteúdo enviado ao modelo de IA e facilitar a extração das informações relevantes.
 
 - **Resiliência e Fallback de Modelos:** tratamento de falhas e indisponibilidades da API, incluindo respostas `503 UNAVAILABLE` e `429`, com mecanismo de descoberta dinâmica de modelos Gemini disponíveis na conta.
 
-- **Interface Web Interativa:** apresentação progressiva dos resultados por meio de cards dinâmicos, utilizando JavaScript e consumo de fluxos de resposta com Fetch API Streams.
+- **Interface Web Interativa:** apresentação progressiva dos resultados por meio de cards dinâmicos, utilizando JavaScript, consumo de fluxos de resposta com Fetch API Streams e sanitização de conteúdo com DOMPurify.
 
 ---
 
@@ -112,9 +103,8 @@ Compara os produtos encontrados considerando suas características e os critéri
 
 ### Back-end e Inteligência Artificial
 
-- **Python** — linguagem principal do projeto.
+- **Python 3.11+** — linguagem principal do projeto.
 - **Flask** — microframework responsável pelas rotas e pela comunicação entre frontend e backend.
-- **Gunicorn** — servidor WSGI para execução da aplicação em produção.
 - **Google GenAI SDK** — integração com os modelos de Inteligência Artificial Gemini.
 - **Pydantic v2** — modelagem, tipagem e validação dos dados extraídos.
 
@@ -131,12 +121,7 @@ Compara os produtos encontrados considerando suas características e os critéri
 - **JavaScript Vanilla** — interatividade e comunicação com o backend.
 - **Fetch API Streams** — consumo dos fluxos de dados enviados pelo servidor.
 - **Marked.js** — interpretação e renderização de conteúdo Markdown.
-
-### Infraestrutura e Deploy
-
-- **Docker** — containerização da aplicação e configuração do ambiente de execução.
-- **Chromium** — navegador utilizado na automação em ambientes Linux.
-- **Hugging Face Spaces** — hospedagem e disponibilização da aplicação.
+- **DOMPurify** — sanitização de conteúdo HTML para reduzir riscos de XSS durante a renderização.
 
 ---
 
@@ -160,7 +145,6 @@ ai-shopping-agent/
 │
 ├── app.py                # Servidor Flask e rotas HTTP com streaming SSE
 ├── main.py               # Interface alternativa via linha de comando (CLI)
-├── Dockerfile            # Configuração do ambiente Docker
 ├── requirements.txt      # Dependências do projeto
 └── .env.example          # Exemplo de configuração das variáveis de ambiente
 ```
@@ -173,42 +157,44 @@ ai-shopping-agent/
 
 Antes de iniciar, certifique-se de ter instalado:
 
-- [Python 3.11 ou superior](https://www.python.org/downloads/) (ajuste conforme a versão utilizada no projeto).
-- [Git](https://git-scm.com/).
-- [Google AI Studio](https://aistudio.google.com/) para obter uma chave de API do Gemini.
-- Navegador compatível com a configuração do Selenium utilizada no ambiente.
+- **Python 3.11 ou superior**.
+- **Git**.
+- Navegador **Brave ou Google Chrome**.
+- Uma chave de API válida do **Google Gemini**, disponível no [Google AI Studio](https://aistudio.google.com/).
 
-### 1. Clonar o Repositório
+### Passo a passo
+
+**1. Clonar o repositório**
 
 ```bash
 git clone https://github.com/WSantiago2003/ai-shopping-agent.git
 cd ai-shopping-agent
 ```
 
-### 2. Criar e Ativar o Ambiente Virtual
+**2. Criar e ativar o ambiente virtual**
 
-**Windows (PowerShell):**
+Windows (PowerShell):
 
 ```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 ```
 
-**Windows (CMD):**
+Windows (CMD):
 
-```bash
+```cmd
 python -m venv venv
 venv\Scripts\activate
 ```
 
-**Linux / macOS:**
+Linux / macOS:
 
 ```bash
 python3 -m venv venv
 source venv/bin/activate
 ```
 
-### 3. Instalar as Dependências
+**3. Instalar as dependências**
 
 Com o ambiente virtual ativado, execute:
 
@@ -216,19 +202,21 @@ Com o ambiente virtual ativado, execute:
 pip install -r requirements.txt
 ```
 
-### 4. Configurar as Variáveis de Ambiente
+**4. Configurar as variáveis de ambiente**
 
 Crie um arquivo `.env` na raiz do projeto, utilizando o `.env.example` como referência.
 
-Configure sua chave de API do Google Gemini:
+Adicione sua chave de API do Google Gemini:
 
 ```env
 GEMINI_API_KEY=sua_chave_aqui
 ```
 
-**Importante:** mantenha sua chave de API protegida e nunca a envie ao GitHub. O arquivo `.env` deve permanecer fora do versionamento.
+Substitua `sua_chave_aqui` pela chave obtida no Google AI Studio.
 
-### 5. Iniciar a Aplicação Web
+> **Importante:** mantenha sua chave de API protegida e nunca envie o arquivo `.env` para o GitHub. Certifique-se de que ele esteja incluído no `.gitignore`.
+
+**5. Iniciar a aplicação web**
 
 Execute:
 
@@ -242,11 +230,9 @@ Após iniciar o servidor, acesse:
 http://127.0.0.1:5000
 ```
 
-### 6. Executar pela Interface de Linha de Comando (CLI)
+**6. Executar pela interface de linha de comando (CLI)**
 
-O projeto também disponibiliza uma interface alternativa pelo terminal.
-
-Para utilizá-la, execute:
+O projeto também disponibiliza uma interface alternativa pelo terminal:
 
 ```bash
 python main.py
@@ -254,18 +240,17 @@ python main.py
 
 ---
 
-## 🌐 Deploy e Disponibilização
+## 🧪 Validação Local
 
-A aplicação está preparada para execução em containers Docker e hospedagem no **Hugging Face Spaces**.
+Após iniciar a aplicação, recomenda-se realizar uma pesquisa de teste para verificar:
 
-O ambiente de produção utiliza:
-
-- **Docker:** configuração do ambiente de execução.
-- **Chromium:** navegador utilizado pelo Selenium no container Linux.
-- **Gunicorn:** servidor WSGI para disponibilização da aplicação.
-- **Variáveis de ambiente:** configuração segura da chave de API do Gemini.
-
-A configuração do Hugging Face Spaces está definida no cabeçalho YAML deste README, incluindo o SDK Docker e a porta de execução `7860`.
+- Se a interface web é carregada corretamente.
+- Se a conexão com a API do Gemini está funcionando.
+- Se o Brave ou Google Chrome é iniciado pelo Selenium.
+- Se a navegação pelas lojas virtuais ocorre normalmente.
+- Se os produtos são extraídos e suas informações são validadas.
+- Se os resultados são apresentados progressivamente na interface por meio do SSE.
+- Se a renderização do conteúdo Markdown ocorre corretamente, com sanitização pelo DOMPurify.
 
 ---
 
